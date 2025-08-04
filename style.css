@@ -1,0 +1,331 @@
+:root {
+  --bg-dark: #1e1e1e;
+  --bg-med: #252526;
+  --bg-light: #333333;
+  --border-color: #444444;
+  --text-light: #cccccc;
+  --text-dark: #888888;
+  --accent-blue: #007acc;
+  --accent-green: #2c9a2c;
+  --accent-yellow: #d5a112;
+  --font-family: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  height: 100vh;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  background-color: var(--bg-med);
+  padding: 20px;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar h1 {
+  font-size: 20px;
+  color: white;
+}
+.sidebar h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+  color: var(--text-light);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-dark);
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 8px 10px;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-light);
+  font-family: var(--font-family);
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--accent-blue);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #005a9e;
+}
+
+.files-section {
+  height: 100%;
+}
+
+#file-list {
+  min-height: 100%;
+  list-style: none;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+#file-list li {
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+#file-list li:hover {
+  background-color: var(--bg-light);
+}
+
+#file-list li.active {
+  background-color: var(--accent-blue);
+  color: white;
+  font-weight: 500;
+}
+
+/* --- Main Content (Editor) --- */
+.main-content {
+  display: flex;
+}
+#editor-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Info Panel --- */
+.info-panel {
+  background-color: var(--bg-med);
+  padding: 20px;
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#current-filename {
+  font-size: 18px;
+  font-weight: 500;
+  word-wrap: break-word;
+}
+
+.status {
+  padding: 10px;
+  border-radius: 4px;
+  font-weight: 500;
+  display: none; /* Hidden by default */
+}
+.status.success {
+  background-color: var(--accent-green);
+  color: white;
+  display: block;
+}
+.status.loading {
+  background-color: var(--accent-yellow);
+  color: #1e1e1e;
+  display: block;
+}
+.status.error {
+  background-color: #c93333;
+  color: white;
+  display: block;
+}
+
+.url-group {
+  margin-bottom: 15px;
+}
+.input-with-button {
+  display: flex;
+  gap: 5px;
+}
+.input-with-button input {
+  flex-grow: 1;
+}
+.input-with-button button {
+  width: auto;
+  padding: 8px 12px;
+}
+
+#purge-btn {
+  background-color: #555;
+}
+#purge-btn:hover {
+  background-color: #777;
+}
+
+/* ... di akhir file style.css */
+
+/* Tombol Sekunder */
+.secondary-btn {
+  background-color: #555;
+  margin-top: 10px; /* Jarak dari tombol utama */
+}
+.secondary-btn:hover {
+  background-color: #777;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--bg-med);
+  padding: 25px 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  width: 400px;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-actions button {
+  width: auto;
+  padding: 8px 20px;
+}
+
+/* File Item Styling */
+#file-list {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.file-item:hover {
+  background-color: var(--bg-light);
+}
+
+.file-item.active {
+  background-color: var(--accent-blue);
+  color: white;
+  font-weight: 500;
+}
+
+.file-item-name {
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-actions {
+  position: relative;
+}
+
+.options-btn {
+  background: none;
+  border: none;
+  color: var(--text-dark);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+}
+.file-item:hover .options-btn,
+.file-item.active .options-btn {
+  color: var(--text-light);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 28px;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  z-index: 10;
+  width: 120px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-menu button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  padding: 8px 12px;
+  border-radius: 0;
+}
+.dropdown-menu button:hover {
+  background-color: var(--accent-blue);
+}
+
+/* Danger Button */
+.danger-btn {
+  background-color: #c93333;
+}
+.danger-btn:hover {
+  background-color: #a12828;
+}
+
+/* Modal Paragraph */
+.modal-content p {
+  margin-bottom: 10px;
+}
