@@ -3,25 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Script Editor</title>
+    <title>Repo Workbench</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div class="container">
       <aside class="sidebar">
-        <header>
-          <h1>Script Editor</h1>
+        <header class="app-header">
+          <div>
+            <p class="eyebrow">GitHub editor</p>
+            <h1>Repo Workbench</h1>
+          </div>
         </header>
         <section class="config-section">
-          <h2>Configuration</h2>
+          <h2>Connection</h2>
           <div class="form-group">
-            <label for="owner">GitHub Owner</label>
+            <label for="owner">Owner</label>
             <input type="text" id="owner" placeholder="e.g., ahnaf-npl" />
           </div>
           <div class="form-group">
@@ -29,28 +32,43 @@
             <input type="text" id="repo" placeholder="e.g., custom-scripts" />
           </div>
           <div class="form-group">
-            <label for="pat">Personal Access Token</label>
+            <label for="pat">Access token</label>
             <input
               type="password"
               id="pat"
               placeholder="Paste your token here"
             />
           </div>
-          <button id="load-files-btn">Load Files</button>
-          <button id="new-file-btn" class="secondary-btn">New File</button>
+          <div class="button-row">
+            <button id="load-files-btn">Load files</button>
+            <button id="new-file-btn" class="secondary-btn">New file</button>
+          </div>
         </section>
         <section class="files-section">
-          <h2>JavaScript Files</h2>
+          <div class="section-title-row">
+            <h2>Files</h2>
+            <span class="file-type-pill">editable</span>
+          </div>
           <div id="file-list"></div>
         </section>
       </aside>
 
       <main class="main-content">
+        <div class="editor-topbar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h2>Editor</h2>
+          </div>
+          <button id="save-file-btn" class="toolbar-btn">Save</button>
+        </div>
         <div id="editor-container"></div>
       </main>
 
       <aside class="info-panel">
-        <h2 id="current-filename">Select a file to begin</h2>
+        <div class="info-heading">
+          <p class="eyebrow">Current file</p>
+          <h2 id="current-filename">Select a file to begin</h2>
+        </div>
         <div id="status-message" class="status"></div>
 
         <div
@@ -58,7 +76,7 @@
           id="url-section-container"
           style="display: none"
         >
-          <h3>URLs</h3>
+          <h3>Links</h3>
           <div class="url-group">
             <label>GitHub URL</label>
             <div class="input-with-button">
@@ -73,20 +91,20 @@
               <button class="copy-btn" data-target="cdn-url">Copy</button>
             </div>
           </div>
-          <button id="purge-btn">Purge CDN Cache</button>
+          <button id="purge-btn" class="secondary-btn">Purge CDN cache</button>
         </div>
       </aside>
     </div>
 
     <div id="new-file-modal" class="modal-overlay" style="display: none">
       <div class="modal-content">
-        <h2>Create New JavaScript File</h2>
+        <h2>Create New File</h2>
         <div class="form-group">
           <label for="new-filename">Filename</label>
           <input
             type="text"
             id="new-filename"
-            placeholder="e.g., my-new-script.js"
+            placeholder="e.g., data.json or scripts/app.js"
           />
         </div>
         <div class="modal-actions">
@@ -105,7 +123,7 @@
           <input
             type="text"
             id="rename-new-filename"
-            placeholder="e.g., new-name.js"
+            placeholder="e.g., config.json"
           />
         </div>
         <div class="modal-actions">
